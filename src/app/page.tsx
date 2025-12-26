@@ -273,14 +273,19 @@ export default function Home() {
             onClick={() => setActiveTabId(tab.id)}
             className="group transition-all duration-300"
           >
-            {tab.title || `Aba`}
-            <button
-              onClick={(e) => { e.stopPropagation(); removeTab(tab.id); }}
-              className="ml-2 rounded-full w-5 h-5 flex items-center justify-center opacity-50 group-hover:opacity-100 hover:bg-destructive/20"
-              aria-label="Remover Aba"
-            >
-              <X className="h-3 w-3" />
-            </button>
+            <span>
+              {tab.title || `Aba`}
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={(e) => { e.stopPropagation(); removeTab(tab.id); }}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); removeTab(tab.id); } }}
+                className="ml-2 rounded-full w-5 h-5 inline-flex items-center justify-center opacity-50 group-hover:opacity-100 hover:bg-destructive/20"
+                aria-label="Remover Aba"
+              >
+                <X className="h-3 w-3" />
+              </div>
+            </span>
           </Button>
         ))}
         <Button onClick={addTab} variant="ghost" size="sm"><Plus className="mr-2 h-4 w-4"/> Adicionar Aba</Button>
